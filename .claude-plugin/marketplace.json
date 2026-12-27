@@ -1,0 +1,12 @@
+{
+  "name": "dev-skills",
+  "description": "Everyday development workflow skills",
+  "owner": { "name": "Pavel Mikheev" },
+  "plugins": [
+    {
+      "name": "dev-skills",
+      "description": "Plan, critique, build in phases test-first, review the design",
+      "source": "./"
+    }
+  ]
+}
