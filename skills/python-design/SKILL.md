@@ -78,7 +78,8 @@ Split a module when it has several reasons to change, not because of its line co
   - a test fake in the code uses it at an I/O boundary
   - the user asks for extensibility
 
-  Keep it small and define it next to the code that uses it. Otherwise the seam is enough: a protocol can be added later without touching the implementation.
+  Keep it small and define it on the side of the code that uses it, not of the implementation. Otherwise the seam is enough: a protocol can be added later without touching the implementation.
+- **Contract apart from implementation**: a protocol lives in a different module from its production implementations, even when there is only one. The errors and result types it mentions stay with the protocol; prompts, vendor formats and parsing helpers go with the implementations. Importing the contract must not import a vendor SDK.
 - **No factory, registry or plugin config** until the second implementation is real.
 - **Composition**: the default way to share behaviour.
 - **Inheritance**: only for a true "is a" relation where subclasses share behaviour and can replace the parent. Use an ABC when the base supplies shared logic. Keep it to one level.
@@ -221,6 +222,7 @@ Work test-first if the project does. Once the tests pass, check your own diff an
 - [ ] No business rule or meaningful literal is repeated
 - [ ] No argument group or raw dict that should be a type
 - [ ] Each protocol, base class and layer meets a condition in rule 5
+- [ ] No module holds both a protocol and its production implementation or the implementation's helpers
 - [ ] Public docstrings say something the signature does not
 - [ ] The main flow reads in one pass
 

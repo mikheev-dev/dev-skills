@@ -25,6 +25,7 @@ Project conventions come first. For Python, load the `python-design` skill and c
 
 - For each new or changed module, class and function, state its job in one sentence. If it needs "and", check whether the parts change for different reasons.
 - Is the code where a reader would look for it? Flag unrelated logic piled into one file, and `utils`-style dumping grounds. Also flag packages split so finely that each holds almost nothing.
+- Flag a module that holds both a protocol and its production implementation, or helpers that only the implementations use. Consumers of the contract should not import a vendor SDK through it. Errors and result types named by the protocol belong with it.
 - Look for mixing: I/O with business logic, parsing with decisions, LLM/API calls inside domain code, formatting inside data access.
 - Use testability as the signal: can the core logic be tested without network, files or time? If not, name the seam to cut.
 - Check dependency direction: domain logic should not import transport or framework details.
