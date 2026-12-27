@@ -45,6 +45,8 @@ Never run two builders at once in the same working tree.
 >
 > Stay inside this phase. If something is ambiguous and a wrong guess would matter, or a decision in the brief turns out wrong, stop and report instead of guessing. Stopping is fine; silent doubt is not.
 >
+> The brief is binding for behaviour. The file layout it names is a proposal. End the design note with a REQUIRED section "Layout": the source tree as it will be after this phase, with the capability each module serves. If the modules of one capability lie loose next to unrelated ones, or the brief's layout breaks a rule of the design skill, propose the better layout and report NEEDS_CONTEXT before you write code.
+>
 > Do the work yourself. Do not spawn subagents, and above all no reviewer: an independent review is already scheduled.
 >
 > Before you finish, run the design skill's self-check on your diff and fix what fails. Run the full tests, linter and type checker. Commit on the current branch. Do not push.
@@ -69,8 +71,9 @@ It must be a new agent, not the builder and not you. Do not give it the builder'
 > 2. Correctness: bugs, error paths, edge cases, concurrency, security.
 > 3. Tests: would they fail if the behaviour broke? Look for tests that only check mocks, and for weakened or removed tests.
 > 4. Design: follow the `design-review` skill for the same range (or read [path to its SKILL.md]). Search the codebase for logic the change should have reused.
+> 5. Structure: list the source tree as it is after the change, not only the changed files. For each module name the capability it serves. The requirements are binding for behaviour; the file layout they prescribe is a proposal, and you judge it like any other design choice.
 >
-> Report only findings with file:line, a concrete failure or cost, and the smallest fix. Mark each blocker, should-fix or note. List separately what you could not verify. If it is good, say so.
+> Report only findings with file:line, a concrete failure or cost, and the smallest fix. Mark each blocker, should-fix or note. List separately what you could not verify. If it is good, say so. End with a REQUIRED section "Structure": one line per capability with its modules, and a verdict for each capability whose modules lie loose next to unrelated ones.
 
 If the changes touch money, security, a data migration or concurrency, you may run a second critic in parallel on that risk alone. Never more than two.
 
